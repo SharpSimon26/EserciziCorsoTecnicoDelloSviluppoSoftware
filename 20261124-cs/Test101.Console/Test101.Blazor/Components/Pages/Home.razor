@@ -1,5 +1,7 @@
 ﻿@page "/"
 @using Test101.Blazor.Components.Shared
+@using Test101.Blazor.Models
+
 @rendermode InteractiveServer
 
 <PageTitle>Home</PageTitle>
@@ -16,6 +18,85 @@
     </AccordionItem>
 </Accordion>
 
+<br /><br />
+
+
+<EditForm Model="Dati" OnValidSubmit="CalcolaSomma">
+    <DataAnnotationsValidator />
+
+    <label for="a1">Addendo 1</label>
+    <br />
+    <InputNumber @bind-Value="Dati.Addendo1"></InputNumber>
+    <br />
+
+    <label for="a2">Addendo 2</label>
+    <br />
+    <InputNumber @bind-Value="Dati.Addendo2"></InputNumber>
+    <br />
+
+    <label for="codice-ciccio">Codice Ciccio</label>
+    <br />
+    <InputText id="codice-ciccio" @bind-Value="Dati.CodiceCiccio"></InputText>
+    <ValidationMessage For="() => Dati.CodiceCiccio" />
+    <br />
+
+    <input type="submit" class="btn btn-warning" value="Calcola!" />
+</EditForm>
+
+@*
+<label for="a1">Addendo 1</label>
+<input id="a1" class="form-control" type="text" @bind="Addendo1" />
+<br />
+<label for="a2">Addendo 2</label>
+<input id="a2" class="form-control" type="text" @bind="Addendo2" />
+<br />
+
+<button class="btn btn-primary" @onclick="ClickHandler">Click me!</button>
+*@
+
+@if (MostraErrore)
+{
+    <h3>Inserisci valori numerici</h3>
+}
+
+@if (MostraRisultato)
+{
+    <h1>@Result</h1>
+}
+
 @code {
 
+    public SumModel Dati { get; set; } = new();
+
+    public string Addendo1 { get; set; } = string.Empty;
+    public string Addendo2 { get; set; } = string.Empty;
+    public int Result { get; set; }
+    public bool MostraRisultato { get; set; }
+    public bool MostraErrore { get; set; }
+
+    public void CalcolaSomma()
+    {
+        Result = Dati.Addendo1 + Dati.Addendo2;
+        MostraRisultato = true;
+    }
+
+    @*
+    public void ClickHandler()
+    {
+        MostraErrore = false;
+
+        try
+        {
+            int a1 = int.Parse(Addendo1);
+            int a2 = int.Parse(Addendo2);
+
+            Result = a1 + a2;
+            MostraRisultato = true;
+        }
+        catch (Exception)
+        {
+            MostraErrore = true;
+        }
+    }
+    *@
 }

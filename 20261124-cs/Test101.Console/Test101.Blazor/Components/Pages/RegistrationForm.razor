@@ -1,0 +1,67 @@
+﻿@page "/registration"
+@using Test101.Blazor.Models
+@rendermode InteractiveServer
+
+<PageTitle>Registrazione</PageTitle>
+
+<h1>Registrazione</h1>
+
+<EditForm Model="registrationModel" OnValidSubmit="RegisterUser">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label for="reg-nome" class="form-label">Nome</label>
+        <InputText id="reg-nome" class="form-control" @bind-Value="registrationModel.Nome"></InputText>
+        <ValidationMessage For="() => registrationModel.Nome" />
+    </div>
+
+    <div class="mb-3">
+        <label for="reg-cognome" class="form-label">Cognome</label>
+        <InputText id="reg-cognome" class="form-control" @bind-Value="registrationModel.Cognome"></InputText>
+        <ValidationMessage For="() => registrationModel.Cognome" />
+    </div>
+
+    <div class="mb-3">
+        <label for="reg-username" class="form-label">Username</label>
+        <InputText id="reg-username" class="form-control" @bind-Value="registrationModel.Username"></InputText>
+        <ValidationMessage For="() => registrationModel.Username" />
+    </div>
+
+    <div class="mb-3">
+        <label for="reg-email" class="form-label">Email</label>
+        <InputText id="reg-email" class="form-control" @bind-Value="registrationModel.Email"></InputText>
+        <ValidationMessage For="() => registrationModel.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label for="reg-fav-pizza" class="form-label">Pizza preferita</label>
+        <InputSelect id="reg-fav-pizza" class="form-select" @bind-Value="registrationModel.FavoritePizzaID">
+            <option value="">-- Seleziona un'opzione --</option>
+            @foreach (var pizzaItem in _availablePizzas)
+            {
+                <option value="@pizzaItem.PizzaId">@pizzaItem.PizzaName</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="() => registrationModel.FavoritePizzaID" />
+    </div>
+
+    <input type="submit" class="btn btn-primary" value="Prosegui" />
+</EditForm>
+
+@code {
+    public RegistrationModel registrationModel { get; set; } = new();
+
+    public void RegisterUser()
+    {
+        int a = 1;
+    }
+
+    private readonly List<PizzaItem> _availablePizzas =
+    [
+        new() { PizzaId = 1, PizzaName = "Margherita" },
+        new() { PizzaId = 2, PizzaName = "Marinara" },
+        new() { PizzaId = 3, PizzaName = "Capricciosa" },
+        new() { PizzaId = 4, PizzaName = "Quattro Stagioni" },
+        new() { PizzaId = 5, PizzaName = "Diavola" }
+    ];
+}
