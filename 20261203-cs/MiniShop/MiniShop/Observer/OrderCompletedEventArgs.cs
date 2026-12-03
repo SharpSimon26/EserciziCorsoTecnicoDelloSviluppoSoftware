@@ -1,3 +1,5 @@
+using MiniShop.Models;
+
 namespace MiniShop.Observer;
 
 public sealed class OrderCompletedEventArgs : EventArgs

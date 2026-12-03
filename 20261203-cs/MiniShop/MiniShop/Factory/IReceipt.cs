@@ -1,3 +1,5 @@
+using MiniShop.Models;
+
 namespace MiniShop.Factory;
 
 public interface IReceipt

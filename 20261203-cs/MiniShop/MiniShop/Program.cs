@@ -1,6 +1,10 @@
 ﻿using System.Globalization;
 using System.Text;
-
+using MiniShop.Adapter;
+using MiniShop.Decorator;
+using MiniShop.Factory;
+using MiniShop.Models;
+using MiniShop.Observer;
 using MiniShop.Shipping;
 
 // MiniShop: dimostrazione didattica di cinque design pattern in un solo file.
@@ -20,7 +24,6 @@ string? shippingChoice = Console.ReadLine()?.Trim().ToLowerInvariant();
 IShippingStrategy shipping = shippingChoice == "express"
     ? new ExpressShipping()
     : new StandardShipping();
-
 */
 
 IShippingStrategy shipping = shippingChoice switch

@@ -1,3 +1,7 @@
+using MiniShop.Adapter;
+using MiniShop.Models;
+using MiniShop.Shipping;
+
 namespace MiniShop.Observer;
 
 public sealed class CheckoutService
